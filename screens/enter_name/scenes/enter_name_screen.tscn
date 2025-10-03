@@ -1,0 +1,148 @@
+[gd_scene load_steps=10 format=3 uid="uid://bscghdgh4276e"]
+
+[ext_resource type="Script" uid="uid://by4j3bqm8oyw" path="res://screens/enter_name/scripts/enter_name_screen.gd" id="1_8ipcr"]
+[ext_resource type="Script" uid="uid://dmxjckov1jk6o" path="res://screens/enter_name/scripts/single_line_edit.gd" id="1_5401f"]
+[ext_resource type="Texture2D" uid="uid://d0lbxi5bkwehg" path="res://screens/enter_name/sprites/computer.png" id="1_ts3up"]
+[ext_resource type="Texture2D" uid="uid://dxwfkd4r36fye" path="res://screens/enter_name/sprites/hand.png" id="4_duauc"]
+[ext_resource type="Script" uid="uid://biknlui44fkl0" path="res://screens/enter_name/scripts/computer_hand.gd" id="5_5wd4y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ts3up"]
+font_size = 35
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ts3up"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5401f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ipcr"]
+
+[node name="EnterNameScreen" type="Control" node_paths=PackedStringArray("name_text_edit", "left_hand", "right_hand")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ipcr")
+name_text_edit = NodePath("Content/Screen Content/Margin/Windows/TextEdit")
+left_hand = NodePath("Content/LeftHand")
+right_hand = NodePath("Content/RightHand")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Screen Content" type="Control" parent="Content"]
+layout_mode = 1
+anchor_left = 0.296
+anchor_top = 0.113000005
+anchor_right = 0.67700005
+anchor_bottom = 0.48900002
+offset_left = -0.32000732
+offset_top = -0.040008545
+offset_right = 0.15991211
+offset_bottom = -0.11999512
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Content/Screen Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 17
+theme_override_constants/margin_right = 17
+theme_override_constants/margin_bottom = 18
+
+[node name="Windows" type="Control" parent="Content/Screen Content/Margin"]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="Content/Screen Content/Margin/Windows"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 1, 1)
+
+[node name="Label" type="Label" parent="Content/Screen Content/Margin/Windows"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.503
+anchor_top = 0.259
+anchor_right = 0.503
+anchor_bottom = 0.48000002
+offset_left = -255.04001
+offset_top = -0.08900452
+offset_right = 254.95999
+offset_bottom = -0.08000183
+grow_horizontal = 2
+text = "Enter your character name:"
+label_settings = SubResource("LabelSettings_ts3up")
+
+[node name="TextEdit" type="TextEdit" parent="Content/Screen Content/Margin/Windows"]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 181.0
+offset_right = 615.0
+offset_bottom = 275.0
+theme_override_colors/current_line_color = Color(0.2509804, 0.2509804, 0.25882354, 0)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ts3up")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5401f")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_8ipcr")
+text = "hello"
+context_menu_enabled = false
+emoji_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_show_on_focus = false
+caret_blink = true
+caret_draw_when_editable_disabled = true
+caret_multiple = false
+script = ExtResource("1_5401f")
+
+[node name="Computer Background" type="TextureRect" parent="Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_ts3up")
+
+[node name="LeftHand" type="TextureRect" parent="Content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30100003
+anchor_top = 0.813
+anchor_right = 0.30100003
+anchor_bottom = 0.813
+offset_left = -249.92004
+offset_top = -250.04004
+offset_right = 250.07996
+offset_bottom = 249.95996
+texture = ExtResource("4_duauc")
+script = ExtResource("5_5wd4y")
+
+[node name="RightHand" type="TextureRect" parent="Content"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.70600003
+anchor_top = 0.813
+anchor_right = 0.70600003
+anchor_bottom = 0.813
+offset_left = -249.52002
+offset_top = -250.04004
+offset_right = 250.47998
+offset_bottom = 249.95996
+texture = ExtResource("4_duauc")
+flip_h = true
+script = ExtResource("5_5wd4y")
